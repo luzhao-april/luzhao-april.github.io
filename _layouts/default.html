@@ -1,31 +1,24 @@
----
-layout: compress
----
-
-{% include base_path %}
-
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.url == "/" %}Lu Zhao{% else %}{{ page.title }} | Lu Zhao{% endif %}</title>
+<meta name="description" content="{{ page.description }}">
+{% if page.url != "/404.html" %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}
+<meta property="og:title" content="{% if page.url == "/" %}Lu Zhao{% else %}{{ page.title }} | Lu Zhao{% endif %}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ "/assets/lu-zhao.jpg" | absolute_url }}">
+<link rel="stylesheet" href="/assets/style.css?v={{ site.time | date: "%s" }}">
+</head>
+<body>
+<header><a class="name" href="/"><b>Lu Zhao</b><span>PhD Student in Accounting</span></a>
+<nav aria-label="Pages">
+{%- for t in site.tabs %}<a href="{{ t.url }}"{% if t.url == page.url %} aria-current="page"{% endif %}>{{ t.title }}</a>{% endfor -%}
+</nav></header>
+<main>
+{{ content }}</main>
+<footer><div><p><b>Email</b><a href="mailto:luzhao@utexas.edu">luzhao@utexas.edu</a></p><p class="mark"><strong>The University of Texas at Austin</strong><br><span>McCombs School of Business</span><i> | </i><span>Shulkin Department of Accounting</span></p></div></footer>
+</body>
 </html>
