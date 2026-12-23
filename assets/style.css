@@ -15,6 +15,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .name b{display:block;font-size:28px}
 nav{display:flex;gap:26px}
 nav a{display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none;border-bottom:2px solid transparent}
+.out{width:10px;height:10px;margin:0 0 5px 4px;fill:none;stroke:currentColor;stroke-width:1.3}
 a{transition:color .15s}a:hover,a:active{color:var(--ut)}.name:hover b,.name:active b{color:var(--ut)}nav a[aria-current]{border-color:var(--ut);font-weight:600}
 main{flex:1;padding-block:clamp(24px,4vw,48px) 56px}
 #home{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,5vw,60px);align-items:center}

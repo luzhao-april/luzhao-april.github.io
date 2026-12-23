@@ -17,7 +17,7 @@
 <header><a class="name" href="/"><b>Lu Zhao</b></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><i></i><i></i><i></i></button>
 <nav id="tabs" aria-label="Pages">
-{%- for t in site.tabs %}<a href="{{ t.url }}"{% if t.url == page.url %} aria-current="page"{% endif %}>{{ t.title }}</a>{% endfor -%}
+{%- for t in site.tabs %}<a href="{{ t.url }}"{% if t.url == page.url %} aria-current="page"{% endif %}{% if t.url contains ".pdf" %} target="_blank" rel="noopener" aria-label="{{ t.title }} (opens in a new tab)"{% endif %}>{{ t.title }}{% if t.url contains ".pdf" %}<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.2 2H8v4.8"/></svg>{% endif %}</a>{% endfor -%}
 </nav></header>
 <main>
 {{ content }}</main>
