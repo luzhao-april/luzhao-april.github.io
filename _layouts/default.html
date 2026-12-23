@@ -10,15 +10,27 @@
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ "/assets/lu-zhao.jpg" | absolute_url }}">
+<script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="/assets/style.css?v={{ site.time | date: "%s" }}">
 </head>
 <body>
 <header><a class="name" href="/"><b>Lu Zhao</b><span>PhD Student in Accounting</span></a>
-<nav aria-label="Pages">
+<button class="menu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><i></i><i></i><i></i></button>
+<nav id="tabs" aria-label="Pages">
 {%- for t in site.tabs %}<a href="{{ t.url }}"{% if t.url == page.url %} aria-current="page"{% endif %}>{{ t.title }}</a>{% endfor -%}
 </nav></header>
 <main>
 {{ content }}</main>
 <footer><div><p><b>Email</b><a href="mailto:luzhao@utexas.edu">luzhao@utexas.edu</a></p><p class="mark"><strong>The University of Texas at Austin</strong><br><span>McCombs School of Business</span><i> | </i><span>Shulkin Department of Accounting</span></p></div></footer>
+<script>
+const menu=document.querySelector('.menu'),nav=document.getElementById('tabs');
+const toggle=open=>menu.setAttribute('aria-expanded',open);
+const isOpen=()=>menu.getAttribute('aria-expanded')==='true';
+menu.addEventListener('click',()=>toggle(!isOpen()));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){toggle(false);menu.focus()}});
+addEventListener('pageshow',()=>toggle(false));
+</script>
 </body>
 </html>
