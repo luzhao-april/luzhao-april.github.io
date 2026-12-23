@@ -15,6 +15,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .name b{display:block;font-size:28px}
 nav{display:flex;gap:26px}
 nav a{display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none;border-bottom:2px solid transparent}
+.out{width:10px;height:10px;margin:0 0 5px 4px;fill:none;stroke:currentColor;stroke-width:1.3}
 a{transition:color .15s}a:hover,a:active{color:var(--ut)}.name:hover b,.name:active b{color:var(--ut)}nav a[aria-current]{border-color:var(--ut);font-weight:600}
 main{flex:1;padding-block:clamp(24px,4vw,48px) 56px}
 #home{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,5vw,60px);align-items:center}
@@ -29,15 +30,16 @@ li p{font-size:17px;line-height:1.5;color:var(--soft);margin-top:2px}
 .school{font-style:italic;font-size:17px;color:#716b61;margin-top:4px}ul+.school{margin-top:30px}.school+ul li:first-child{margin-top:8px}
 .text{max-width:760px}
 footer{padding-bottom:32px}
-footer div{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;line-height:1.5}
+footer div{position:relative;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;line-height:1.5}
 footer a{color:var(--ut)}footer a:hover{text-decoration-thickness:2px}footer i{font-style:normal}.mark{font-size:15px;line-height:1.4;color:var(--soft);text-align:right}.mark strong{font-weight:600}
 footer b{display:block;font-size:18px}
+.cats{position:absolute;right:0;bottom:100%;width:120px;height:auto}
 @media(max-width:760px){
  footer p span{display:block}footer i{display:none}.mark{text-align:left}
  header{padding-block:16px 0}
  nav{width:100%;gap:24px}
  main{padding-block:22px 40px}
- #home{display:block}
+ #home{display:block;padding-bottom:20px}
  #home img{width:min(64vw,260px);margin:0 auto 26px}
 }
 /* Phones: with the script running, the tabs fold into a menu button */

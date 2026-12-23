@@ -17,11 +17,11 @@
 <header><a class="name" href="/"><b>Lu Zhao</b></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><i></i><i></i><i></i></button>
 <nav id="tabs" aria-label="Pages">
-{%- for t in site.tabs %}<a href="{{ t.url }}"{% if t.url == page.url %} aria-current="page"{% endif %}>{{ t.title }}</a>{% endfor -%}
+{%- for t in site.tabs %}<a href="{{ t.url }}"{% if t.url == page.url %} aria-current="page"{% endif %}{% if t.url contains ".pdf" %} target="_blank" rel="noopener" aria-label="{{ t.title }} (opens in a new tab)"{% endif %}>{{ t.title }}{% if t.url contains ".pdf" %}<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.2 2H8v4.8"/></svg>{% endif %}</a>{% endfor -%}
 </nav></header>
 <main>
 {{ content }}</main>
-<footer><div><p><b>Email</b><a href="mailto:luzhao@utexas.edu">luzhao@utexas.edu</a></p><p class="mark"><strong>The University of Texas at Austin</strong><br><span>McCombs School of Business</span><i> | </i><span>Shulkin Department of Accounting</span></p></div></footer>
+<footer><div>{% if page.url == '/' %}<img class="cats" src="/assets/cats.png" width="560" height="175" alt="A black cat, an orange cat and a brown tabby">{% endif %}<p><b>Email</b><a href="mailto:luzhao@utexas.edu">luzhao@utexas.edu</a></p><p class="mark"><strong>The University of Texas at Austin</strong><br><span>McCombs School of Business</span><i> | </i><span>Shulkin Department of Accounting</span></p></div></footer>
 <script>
 const menu=document.querySelector('.menu'),nav=document.getElementById('tabs');
 const toggle=open=>menu.setAttribute('aria-expanded',open);
